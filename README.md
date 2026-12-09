@@ -25,10 +25,12 @@
 
 Configure the official OpenAI SDK or any compatible client with
 `https://runapi.ai/v1`, send an exact Grok model id, and use one RunAPI balance
-for chat, Responses, reasoning, tools, structured output, and streaming. Grok
-4.6 and 4.7 are available through Chat Completions and Responses; Grok 4.5 and
-4.7 also serve the Anthropic Messages and Gemini compatibility interfaces. This skill teaches Claude Code, Codex, Gemini CLI,
-Cursor, and 50+ agents how to wire Grok requests through RunAPI.
+for chat, Responses, reasoning, tools, structured output, and streaming. Grok 4.6 and 4.7 are available through Chat Completions and Responses;
+`grok-4.20-0309-non-reasoning` supports Chat Completions, Responses, and
+Anthropic Messages (not Gemini `contents`); Grok 4.5 and 4.7 also serve the
+Anthropic Messages and Gemini compatibility interfaces. This skill teaches
+Claude Code, Codex, Gemini CLI, Cursor, and 50+ agents how to wire Grok
+requests through RunAPI.
 
 The canonical agent file is `skills/grok/SKILL.md`.
 
@@ -123,16 +125,20 @@ print(response.usage)
 
 ## Protocol compatibility
 
-Grok 4.6 and 4.7 are available through RunAPI's OpenAI-compatible Chat
-Completions and Responses interfaces. Chat clients can use `reasoning_effort: high`,
-`max_completion_tokens: 64000`, streaming and function tools. Include the
+Grok 4.6 is available through RunAPI's OpenAI-compatible Chat Completions and
+Responses interfaces only (it does not serve Anthropic Messages or Gemini
+`contents`). Grok 4.6 Chat clients can use `reasoning_effort: high`,
+`max_completion_tokens: 64000`, streaming, and function tools; include the
 assistant's `tool_calls` and a matching `tool_call_id` for each tool result when
 continuing a conversation.
-Grok 4.7 accepts plain text through Chat Completions, Responses,
+Grok 4.7 accepts plain text only through Chat Completions, Responses,
 Anthropic-compatible Messages, and Gemini `contents`; reasoning controls,
 tools, structured output, and media input are not yet verified for it.
-Grok 4.5 also serves Messages and Gemini `contents`. Use the exact protocol
-supported by the selected model.
+`grok-4.20-0309-non-reasoning` accepts plain text without reasoning controls
+through Chat Completions, Responses, and Anthropic Messages (not Gemini
+`contents`).
+Grok 4.5 serves Chat Completions, Responses, Messages, and Gemini `contents`.
+Use the exact protocol supported by the selected model.
 
 Get a RunAPI API Key at <https://runapi.ai/api_keys>.
 
@@ -140,7 +146,7 @@ Get a RunAPI API Key at <https://runapi.ai/api_keys>.
 
 | Model ID | Notes |
 |---|---|
-| `grok-4.20-0309-non-reasoning` | — |
+| `grok-4.20-0309-non-reasoning` | Verified text workloads without reasoning controls; Chat Completions, Responses, and Messages (no Gemini contents) |
 | `grok-4.7` | Text through Chat Completions, Responses, Anthropic Messages, or Gemini contents; no reasoning controls, tools, structured output, or media input yet |
 | `grok-4.6` | Chat Completions and Responses, four reasoning levels, streaming function tools and tool history; Responses image input and structured output |
 | `grok-4.5` | Chat, coding, reasoning, tools, and structured output |
@@ -154,7 +160,7 @@ Get a RunAPI API Key at <https://runapi.ai/api_keys>.
 ## Agent rules
 
 - Keep API keys in `OPENAI_API_KEY` or a secret manager.
-- Use the exact model id `grok-4.5`, `grok-4.6`, or `grok-4.7`.
+- Use the exact model id `grok-4.20-0309-non-reasoning`, `grok-4.5`, `grok-4.6`, or `grok-4.7`.
 - Add `input_image` with a public `image_url` for Grok 4.6 image understanding; send text only to Grok 4.7.
 - Grok 4.6 Responses accepts `function` tools and the hosted `web_search` tool (billed per call), so Codex CLI works with it.
 - Do not send `input_file` or state fields such as `previous_response_id` for Grok 4.6 or 4.7.

@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.3.1](https://github.com/runapi-ai/grok/releases/tag/v0.3.1) - 2026-12-09
+
+### Fixed
+- Document per-model Anthropic Messages and Gemini contents support across grok-4.5, grok-4.6, grok-4.7, and grok-4.20-0309-non-reasoning.
+
+
 ## [v0.3.0](https://github.com/runapi-ai/grok/releases/tag/v0.3.0) - 2026-09-30
 
 ### Added
